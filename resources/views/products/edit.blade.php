@@ -82,6 +82,8 @@
                     <div class="mb-2">
                       @if (file_exists(public_path('uploads/products/' . $product->image)))
                         <img src="{{ asset('uploads/products/' . $product->image) }}" alt="{{ $product->name }}" class="img-thumbnail" style="max-height: 120px;">
+                      @elseif (file_exists(public_path('assets/assets/img/' . $product->image)))
+                        <img src="{{ asset('assets/assets/img/' . $product->image) }}" alt="{{ $product->name }}" class="img-thumbnail" style="max-height: 120px;">
                       @else
                         <span class="badge text-bg-secondary">{{ $product->image }}</span>
                       @endif
