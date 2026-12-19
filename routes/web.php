@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,3 +17,7 @@ Route::resource('categories', CategoryController::class);
 // Modul Master Data: Products
 Route::get('api/products', [ProductController::class, 'apiData'])->name('products.api');
 Route::resource('products', ProductController::class);
+
+// Modul Master Data: Members
+Route::get('api/members', [MemberController::class, 'apiData'])->name('members.api');
+Route::resource('members', MemberController::class);
