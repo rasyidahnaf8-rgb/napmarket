@@ -155,6 +155,31 @@
             <p>Transactions</p>
           </a>
         </li>
+
+        <!-- Grup Reports -->
+        <li class="nav-item {{ request()->is('reports*') ? 'menu-open' : '' }}">
+          <a href="#" class="nav-link {{ request()->is('reports*') ? 'active' : '' }}">
+            <i class="nav-icon bi bi-bar-chart-line"></i>
+            <p>
+              Reports
+              <i class="nav-arrow bi bi-chevron-right"></i>
+            </p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="{{ route('reports.sales') }}" class="nav-link {{ request()->is('reports/sales*') ? 'active' : '' }}">
+                <i class="nav-icon bi bi-graph-up"></i>
+                <p>Laporan Penjualan</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="{{ route('reports.stock') }}" class="nav-link {{ request()->is('reports/stock*') ? 'active' : '' }}">
+                <i class="nav-icon bi bi-clipboard-data"></i>
+                <p>Laporan Stok Produk</p>
+              </a>
+            </li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </div>

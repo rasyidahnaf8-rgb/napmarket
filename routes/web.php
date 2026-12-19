@@ -4,6 +4,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -31,3 +32,11 @@ Route::resource('users', UserController::class);
 // Modul Transaksi Penjualan (tanpa edit/update)
 Route::get('api/transactions', [TransactionController::class, 'apiData'])->name('transactions.api');
 Route::resource('transactions', TransactionController::class)->except(['edit', 'update']);
+
+// Modul Laporan
+Route::prefix('reports')->name('reports.')->group(function () {
+    Route::get('sales', [ReportController::class, 'sales'])->name('sales');
+    Route::get('sales/api', [ReportController::class, 'salesApi'])->name('sales.api');
+    Route::get('stock', [ReportController::class, 'stock'])->name('stock');
+    Route::get('stock/api', [ReportController::class, 'stockApi'])->name('stock.api');
+});
