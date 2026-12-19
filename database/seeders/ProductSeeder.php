@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\Seeder;
 
@@ -12,9 +13,13 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        // Data produk manual (menggunakan firstOrCreate agar tidak duplikat jika di-seed ulang)
+        $laptopId = Category::where('name', 'Laptop')->value('id');
+        $aksesorisId = Category::where('name', 'Aksesoris')->value('id');
+
+        // Data produk manual (firstOrCreate agar tidak duplikat bila di-seed ulang)
         $manualProducts = [
             [
+                'category_id' => $laptopId,
                 'name' => 'Laptop ASUS ROG',
                 'image' => 'prod-1.jpg',
                 'description' => 'Laptop gaming performa tinggi',
@@ -22,6 +27,7 @@ class ProductSeeder extends Seeder
                 'stock' => 10,
             ],
             [
+                'category_id' => $aksesorisId,
                 'name' => 'Mouse Logitech Wireless',
                 'image' => 'prod-2.jpg',
                 'description' => 'Mouse ergonomis tanpa kabel',

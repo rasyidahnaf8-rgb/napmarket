@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
@@ -11,6 +12,7 @@ class Product extends Model
 
     // Kolom yang boleh diisi secara mass assignment
     protected $fillable = [
+        'category_id',
         'name',
         'price',
         'description',
@@ -20,6 +22,14 @@ class Product extends Model
 
     // Tambahkan atribut image_url otomatis saat diubah ke JSON (untuk Tabulator)
     protected $appends = ['image_url'];
+
+    /**
+     * Relasi produk milik satu kategori.
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
 
     /**
      * Mengembalikan URL gambar produk yang tersedia.

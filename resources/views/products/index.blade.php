@@ -182,6 +182,13 @@
           field: 'name',
         },
         {
+          title: 'Kategori',
+          field: 'category.name',
+          formatter: function(cell) {
+            return cell.getValue() || '-';
+          }
+        },
+        {
           title: 'Harga',
           field: 'price',
           formatter: function(cell) {

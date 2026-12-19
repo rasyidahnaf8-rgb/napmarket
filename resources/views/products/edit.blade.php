@@ -51,6 +51,20 @@
               @endif
 
               <div class="mb-3 row">
+                <label for="category_id" class="col-sm-2 col-form-label">Kategori</label>
+                <div class="col-sm-10">
+                  <select class="form-select @error('category_id') is-invalid @enderror" id="category_id" name="category_id" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    @foreach ($categories as $category)
+                      <option value="{{ $category->id }}" {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
+                        {{ $category->name }}
+                      </option>
+                    @endforeach
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3 row">
                 <label for="name" class="col-sm-2 col-form-label">Nama Produk</label>
                 <div class="col-sm-10">
                   <input type="text" class="form-control" id="name" name="name" value="{{ old('name', $product->name) }}" required autofocus>
