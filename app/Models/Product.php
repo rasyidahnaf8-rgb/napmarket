@@ -9,6 +9,7 @@ class Product extends Model
 {
     use HasFactory;
 
+    // Kolom yang boleh diisi secara mass assignment
     protected $fillable = [
         'name',
         'price',
@@ -16,4 +17,24 @@ class Product extends Model
         'image',
         'stock',
     ];
+
+    // Tambahkan atribut image_url otomatis saat diubah ke JSON (untuk Tabulator)
+    protected $appends = ['image_url'];
+
+    /**
+     * Mengembalikan URL gambar produk yang tersedia.
+     * Urutan cek: public/uploads/products -> public/assets/assets/img -> default.png
+     */
+    public function getImageUrlAttribute(): string
+    {
+        if ($this->image && file_exists(public_path('uploads/products/' . $this->image))) {
+            return asset('uploads/products/' . $this->image);
+        }
+
+        if ($this->image && file_exists(public_path('assets/assets/img/' . $this->image))) {
+            return asset('assets/assets/img/' . $this->image);
+        }
+
+        return asset('uploads/products/default.png');
+    }
 }

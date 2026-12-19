@@ -2,46 +2,58 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="createProductModalLabel">Create Product</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="createProductModalLabel">Tambah Produk</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
         @csrf
         <div class="modal-body">
+          @if ($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                  <li>{{ $error }}</li>
+                @endforeach
+              </ul>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+          @endif
+
           <div class="mb-3 row">
-            <label for="name" class="col-sm-3 col-form-label">Product Name</label>
+            <label for="name" class="col-sm-3 col-form-label">Nama Produk</label>
             <div class="col-sm-9">
-              <input type="text" class="form-control" id="name" name="name" autofocus required>
+              <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" autofocus required>
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="price" class="col-sm-3 col-form-label">Price</label>
+            <label for="price" class="col-sm-3 col-form-label">Harga</label>
             <div class="col-sm-9">
-              <input type="number" class="form-control" id="price" name="price" min="0" step="any" required>
+              <input type="number" class="form-control @error('price') is-invalid @enderror" id="price" name="price" value="{{ old('price') }}" min="0" step="1" required>
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="stock" class="col-sm-3 col-form-label">Stock</label>
+            <label for="stock" class="col-sm-3 col-form-label">Stok</label>
             <div class="col-sm-9">
-              <input type="number" class="form-control" id="stock" name="stock" min="0" step="1" required>
+              <input type="number" class="form-control @error('stock') is-invalid @enderror" id="stock" name="stock" value="{{ old('stock') }}" min="0" step="1" required>
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="description" class="col-sm-3 col-form-label">Description</label>
+            <label for="description" class="col-sm-3 col-form-label">Deskripsi</label>
             <div class="col-sm-9">
-              <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+              <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="3" required>{{ old('description') }}</textarea>
             </div>
           </div>
           <div class="mb-3 row">
-            <label for="image" class="col-sm-3 col-form-label">Image</label>
+            <label for="image" class="col-sm-3 col-form-label">Gambar</label>
             <div class="col-sm-9">
-              <input type="file" class="form-control" id="image" name="image" accept="image/*">
+              <input type="file" class="form-control @error('image') is-invalid @enderror" id="image" name="image" accept="image/*">
+              <small class="text-muted">Opsional. Format: jpg, jpeg, png, gif, webp (maks. 2 MB).</small>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
         </div>
       </form>
     </div>

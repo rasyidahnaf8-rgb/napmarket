@@ -1,5 +1,7 @@
 @extends('templates.layoutApp')
 
+@section('title', 'Produk - POS Laravel')
+
 @push('style')
 <link
   rel="stylesheet"
@@ -14,13 +16,13 @@
   <div class="container-fluid">
     <div class="row">
       <div class="col-sm-6">
-        <h1 class="mb-0 fs-3">Products</h1>
+        <h1 class="mb-0 fs-3">Produk</h1>
       </div>
       <div class="col-sm-6">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb float-sm-end">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Products</li>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Produk</li>
           </ol>
         </nav>
       </div>
@@ -38,18 +40,15 @@
           <div class="alert alert-success alert-dismissible fade show" role="alert">
             <i class="bi bi-check-circle-fill me-2"></i>
             {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
           </div>
         @endif
 
-        @if ($errors->any())
+        @if (session('error'))
           <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <ul class="mb-0">
-              @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-              @endforeach
-            </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
           </div>
         @endif
 
@@ -66,7 +65,6 @@
               PRODUCT
             </button>
           </div>
-          <!-- /.card-header -->
 
           <div class="card-body">
             <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
@@ -75,8 +73,8 @@
                 type="search"
                 class="form-control form-control-sm"
                 style="max-width: 16rem"
-                placeholder="Filter products..."
-                aria-label="Filter products"
+                placeholder="Cari nama produk..."
+                aria-label="Cari produk"
               />
               <button id="export-csv" type="button" class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>
@@ -92,15 +90,14 @@
               </button>
             </div>
 
-            <div id="product-table" aria-label="Products"></div>
+            <div id="product-table" aria-label="Tabel Produk"></div>
             <div
               id="table-pagination"
               class="d-flex flex-wrap gap-2 justify-content-end mt-2"
             ></div>
           </div>
-          <!-- /.card-body -->
 
-          <div class="card-footer">The footer of the card</div>
+          <div class="card-footer text-secondary small">Daftar produk</div>
         </div>
         <!--end::Card-->
       </div>
@@ -122,31 +119,34 @@
 <script>
   let table;
 
+  // Hapus produk lewat fetch DELETE + token CSRF
   function deleteProduct(id) {
-    if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
-      fetch("{{ url('products') }}/" + id, {
-        method: 'DELETE',
-        headers: {
-          'X-CSRF-TOKEN': '{{ csrf_token() }}',
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        }
-      })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Gagal menghapus produk');
-        }
-        return response.json();
-      })
-      .then(data => {
-        alert(data.message || 'Produk berhasil dihapus!');
-        table.setData("{{ route('products.api') }}");
-      })
-      .catch(error => {
-        console.error(error);
-        alert('Terjadi kesalahan saat menghapus data.');
-      });
+    if (!confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+      return;
     }
+
+    fetch("{{ url('products') }}/" + id, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      }
+    })
+    .then(async response => {
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || 'Gagal menghapus produk.');
+      }
+      return data;
+    })
+    .then(data => {
+      alert(data.message || 'Produk berhasil dihapus!');
+      table.setData("{{ route('products.api') }}");
+    })
+    .catch(error => {
+      alert(error.message || 'Terjadi kesalahan saat menghapus data.');
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -163,15 +163,26 @@
         {
           title: 'ID',
           field: 'id',
-          width: 80,
+          width: 70,
           headerSort: true,
         },
         {
-          title: 'Product Name',
+          title: 'Gambar',
+          field: 'image_url',
+          width: 90,
+          headerSort: false,
+          hozAlign: 'center',
+          formatter: function(cell) {
+            const url = cell.getValue() || "{{ asset('uploads/products/default.png') }}";
+            return `<img src="${url}" alt="Gambar produk" class="rounded border" style="width: 48px; height: 48px; object-fit: cover;">`;
+          }
+        },
+        {
+          title: 'Nama Produk',
           field: 'name',
         },
         {
-          title: 'Price',
+          title: 'Harga',
           field: 'price',
           formatter: function(cell) {
             const val = Number(cell.getValue());
@@ -179,35 +190,23 @@
           }
         },
         {
-          title: 'Stock',
+          title: 'Stok',
           field: 'stock',
-          width: 120,
+          width: 100,
         },
         {
           title: 'Aksi',
           field: 'id',
           formatter: function(cell) {
-            var id = cell.getValue();
-            var editUrl = "{{ url('products') }}/" + id + "/edit";
+            const id = cell.getValue();
+            const editUrl = "{{ url('products') }}/" + id + "/edit";
             return `<a href="${editUrl}" class="btn btn-sm btn-success me-1">Edit</a><button onclick="deleteProduct(${id})" class="btn btn-sm btn-danger">Hapus</button>`;
           },
           headerSort: false,
-          borderless: true,
-          width: 200,
+          width: 160,
           hozAlign: 'center',
         },
       ],
-    });
-
-    table.on('tableBuilt', () => {
-      const grid = document.getElementById('product-table');
-      if (grid) {
-        grid.removeAttribute('aria-owns');
-        const holder = grid.querySelector('.tabulator-tableholder');
-        if (holder) holder.setAttribute('role', 'rowgroup');
-        const tab = grid.querySelector('.tabulator-table');
-        if (tab) tab.setAttribute('role', 'presentation');
-      }
     });
 
     table.on('renderComplete', () => {
@@ -219,13 +218,7 @@
     document.getElementById('table-filter').addEventListener('input', (e) => {
       const value = e.target.value;
       if (value) {
-        table.setFilter([
-          {
-            field: 'name',
-            type: 'like',
-            value: value,
-          },
-        ]);
+        table.setFilter('name', 'like', value);
       } else {
         table.clearFilter();
       }
@@ -234,6 +227,12 @@
     document.getElementById('export-csv').addEventListener('click', () => table.download('csv', 'products.csv'));
     document.getElementById('export-json').addEventListener('click', () => table.download('json', 'products.json'));
     document.getElementById('print-table').addEventListener('click', () => table.print(false, true));
+
+    // Buka ulang modal otomatis jika validasi gagal
+    @if ($errors->any())
+      const createModal = new bootstrap.Modal(document.getElementById('createProductModal'));
+      createModal.show();
+    @endif
   });
 </script>
 @endpush
