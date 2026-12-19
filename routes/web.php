@@ -4,6 +4,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,3 +27,7 @@ Route::resource('members', MemberController::class);
 // Modul Master Data: Users
 Route::get('api/users', [UserController::class, 'apiData'])->name('users.api');
 Route::resource('users', UserController::class);
+
+// Modul Transaksi Penjualan (tanpa edit/update)
+Route::get('api/transactions', [TransactionController::class, 'apiData'])->name('transactions.api');
+Route::resource('transactions', TransactionController::class)->except(['edit', 'update']);

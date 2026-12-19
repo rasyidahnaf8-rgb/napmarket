@@ -147,6 +147,14 @@
             </li>
           </ul>
         </li>
+
+        <!-- Transactions -->
+        <li class="nav-item">
+          <a href="{{ route('transactions.index') }}" class="nav-link {{ request()->is('transactions*') ? 'active' : '' }}">
+            <i class="nav-icon bi bi-cart-check"></i>
+            <p>Transactions</p>
+          </a>
+        </li>
       </ul>
     </nav>
   </div>

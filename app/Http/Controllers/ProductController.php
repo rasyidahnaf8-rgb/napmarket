@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 
 class ProductController extends Controller
 {
@@ -179,6 +181,22 @@ class ProductController extends Controller
     public function destroy(string $id)
     {
         $product = Product::findOrFail($id);
+
+        // Cegah penghapusan jika produk sudah tercatat pada detail transaksi
+        if (Schema::hasTable('transaction_items')) {
+            $jumlahItem = DB::table('transaction_items')->where('product_id', $product->id)->count();
+            if ($jumlahItem > 0) {
+                $pesan = "Produk masih tercatat di {$jumlahItem} item transaksi dan tidak dapat dihapus.";
+                if (request()->ajax() || request()->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => $pesan,
+                    ], 422);
+                }
+
+                return redirect()->route('products.index')->with('error', $pesan);
+            }
+        }
 
         if ($product->image && $product->image !== 'default.png' && File::exists(public_path('uploads/products/' . $product->image))) {
             File::delete(public_path('uploads/products/' . $product->image));
