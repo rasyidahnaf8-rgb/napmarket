@@ -151,6 +151,43 @@ class ProductCrudTest extends TestCase
         ]);
     }
 
+    public function test_can_update_product_with_image(): void
+    {
+        $category = $this->createCategory('Upload Test');
+        $product = Product::create([
+            'category_id' => $category->id,
+            'name' => 'Produk Placeholder',
+            'price' => 150000,
+            'stock' => 12,
+            'description' => 'Awalnya placeholder',
+            'image' => 'default.png',
+        ]);
+
+        $file = UploadedFile::fake()->image('updated-product.jpg');
+
+        $response = $this->put(route('products.update', $product->id), [
+            'category_id' => $category->id,
+            'name' => 'Produk Placeholder',
+            'price' => 150000,
+            'stock' => 12,
+            'description' => 'Sudah diunggah gambar baru',
+            'image' => $file,
+        ]);
+
+        $response->assertRedirect(route('products.index'));
+        $product->refresh();
+        $this->assertNotEquals('default.png', $product->image);
+        $this->assertFileExists(public_path('uploads/products/' . $product->image));
+
+        // Pastikan halaman edit menampilkan gambar baru
+        $this->get(route('products.edit', $product->id))
+            ->assertStatus(200)
+            ->assertSee($product->image);
+
+        // Bersihkan file gambar hasil test agar folder uploads tetap bersih
+        File::delete(public_path('uploads/products/' . $product->image));
+    }
+
     public function test_can_delete_product(): void
     {
         $category = $this->createCategory();

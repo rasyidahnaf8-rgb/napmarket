@@ -23,7 +23,7 @@ class ProductFactory extends Factory
 
         return [
             'category_id' => $categoryId,
-            'image' => 'prod-' . $this->faker->numberBetween(1, 5) . '.jpg',
+            'image' => 'default.png',
             'name' => ucfirst($this->faker->word()),
             'description' => $this->faker->sentence(),
             'price' => $this->faker->numberBetween(1000, 100000),

@@ -21,7 +21,7 @@ class ProductSeeder extends Seeder
             [
                 'category_id' => $laptopId,
                 'name' => 'Laptop ASUS ROG',
-                'image' => 'prod-1.jpg',
+                'image' => 'default.png',
                 'description' => 'Laptop gaming performa tinggi',
                 'price' => 15000000,
                 'stock' => 10,
@@ -29,7 +29,7 @@ class ProductSeeder extends Seeder
             [
                 'category_id' => $aksesorisId,
                 'name' => 'Mouse Logitech Wireless',
-                'image' => 'prod-2.jpg',
+                'image' => 'default.png',
                 'description' => 'Mouse ergonomis tanpa kabel',
                 'price' => 350000,
                 'stock' => 25,
