@@ -16,7 +16,7 @@
       </li>
       <li class="nav-item d-none d-md-block">
         <a href="{{ route('home') }}" class="nav-link fw-semibold">
-          POS Laravel
+          NAPP MAREKET
         </a>
       </li>
     </ul>
@@ -85,12 +85,10 @@
   <!-- Brand / Logo mengarah ke halaman utama -->
   <div class="sidebar-brand">
     <a href="{{ route('home') }}" class="brand-link">
-      <img
-        src="{{ asset('assets/assets/img/AdminLTELogo.png') }}"
-        alt="POS Laravel Logo"
-        class="brand-image opacity-75 shadow"
-      />
-      <span class="brand-text fw-light">POS Laravel</span>
+      <img src="{{ asset('assets/assets/img/avatar-1.jpg') }}" 
+     alt="POS Laravel Logo" 
+     class="brand-image img-circle opacity-75 shadow" />
+      <span class="brand-text fw-light">NAP MARKET</span>
     </a>
   </div>
 

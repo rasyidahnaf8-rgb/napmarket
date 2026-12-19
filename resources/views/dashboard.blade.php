@@ -84,10 +84,7 @@
       <div class="col-12">
         <div class="card">
           <div class="card-body">
-            <h5 class="card-title">Selamat Datang di Aplikasi POS Laravel</h5>
-            <p class="card-text text-secondary mb-0">
-              Gunakan menu di samping kiri untuk mengelola Master Data (Kategori, Produk, Member, dan User).
-            </p>
+            <h5 class="card-title">Selamat Datang di Aplikasi NAPP MARKET</h5>
           </div>
         </div>
       </div>
