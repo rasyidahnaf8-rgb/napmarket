@@ -4,6 +4,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama mengarah ke Dashboard
@@ -21,3 +22,7 @@ Route::resource('products', ProductController::class);
 // Modul Master Data: Members
 Route::get('api/members', [MemberController::class, 'apiData'])->name('members.api');
 Route::resource('members', MemberController::class);
+
+// Modul Master Data: Users
+Route::get('api/users', [UserController::class, 'apiData'])->name('users.api');
+Route::resource('users', UserController::class);
